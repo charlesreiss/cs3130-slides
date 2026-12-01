@@ -40,3 +40,28 @@ if (<span data-fragment-index="2" class="fragment custom myem-only">something fa
 Probe();
 </code></pre>
 
+
+### seeing past a segfault? (alt) 
+
+using branch misprediction to hide segfault:
+```{.c style="font-size: 90%"}
+Prime();
+if (/*something false*/...) {
+    int value = ReadMemoryMarkedNonReadableInPageTable();
+    access other_array[value * ...];
+}
+Probe();
+```
+<hr/>
+using other process to hide segfault:
+```{.c style="font-size: 90%"}
+Prime();
+if (fork() == 0) {
+    int value = ReadMemoryMarkedNonReadableInPageTable();
+    // conceptually crashes before here
+    access other_array[value * ...]; // but this happens speculatively
+}
+waitpid(...);
+Probe();
+```
+

@@ -1,5 +1,5 @@
 
-### inferring cache accesses (1)  {.smaller}
+### inferring cache accesses (1)
 
 
 * suppose I time accesses to array of chars: 
@@ -21,7 +21,7 @@
 ### inferring cache accesses (2)  {.smaller}
 
 some psuedocode: 
-```{.c style="font-size: 120%"}
+```{.c style="font-size: 150%"}
 char array[CACHE_SIZE];
 AccessAllOf(array);
 *other_address += 1;

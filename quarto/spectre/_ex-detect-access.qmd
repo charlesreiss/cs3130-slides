@@ -41,7 +41,7 @@ if (TimeAccessTo(&array[index]) > THRESHOLD) { /* pointer accessed */ }
 * to get index 6, offset 0 array[<code>0b<em><i>1 10</i></em>00 0000</code>] = array[<code>0x180</code>]
 
 
-### aside  {.smaller}
+### aside 
 
 
 ```c

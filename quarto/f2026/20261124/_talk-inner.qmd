@@ -70,7 +70,6 @@
 
 {{< include /ooo/_reassocDataFlow.qmd >}}
 
-
 ## OOO limits {visibility="hidden"}
 
 {{< include /ooo/_oooLimitations.qmd >}}
@@ -80,4 +79,6 @@
 {{< include /intro/_perf-examples.qmd >}}
 
 {{< include /ooo/_dataFlowLimit.qmd >}}
+
+{{< include /spectre/_talk-inner.qmd >}}
 

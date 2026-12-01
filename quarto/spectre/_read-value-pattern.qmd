@@ -1,5 +1,5 @@
 
-### reading a value --- general pattern  {.smaller}
+### reading a value --- general pattern (1)  {.smaller}
 
 
 ```{.c style="font-size: 140%"}
@@ -20,6 +20,31 @@ for (int i = 0; i < CACHE_SIZE; i += BLOCK_SIZE) {
 
    * compute index bits of other_array + mystery as function of mystery
    * see how it matches index bits of array + i
+
+### reading a value --- general pattern (2)  {.smaller}
+
+
+```{.c style="font-size: 140%"}
+char *array;
+posix_memalign(&array, CACHE_SIZE, CACHE_SIZE);
+AccessAllOf(array);
+CallOsOrBrowserOrSimilar();
+    /* in OS, etc.: */
+    other_array[mystery] += 1;
+for (int i = 0; i < CACHE_SIZE; i += BLOCK_SIZE) {
+    if (CheckIfSlowToAccess(&array[i])) {
+        ...
+    }
+}
+
+```
+ 
+
+* leak is interesting when we can't access memory directly
+  *  example: in kernel memory
+  *  example: other process memory
+  *  example: in browser (doing attack for webpage script)
+
 
 
 

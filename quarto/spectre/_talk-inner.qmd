@@ -25,13 +25,16 @@
 
 {{< include /spectre/_side-channels.qmd >}}
 
-### our focus  {.smaller}
+### our focus
 
 
 * we're going to focus on timing-related leaks…
 * and interaction with attacker input/processor design 
 <hr class="vspace" />
-* discovery: lots of cases where features that make code/processors fast <br> let attackers learn much more than they should through timing
+* in particular: branch prediction + out-of-order execution
+  *  code that "shouldn't" run does run and get undone
+  *  effects detected through timing
+
 
 
 # cache side channels {visibility="hidden"}

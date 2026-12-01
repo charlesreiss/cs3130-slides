@@ -1,5 +1,5 @@
 
-### mistraining branch predictor?  {.smaller}
+### mistraining branch predictor? 
 
 
 ```{.c style="font-size: 200%"}
@@ -10,7 +10,25 @@ if (something) {
  
 
 * useful for attacks: <br> have ‘something’ be false, but predicted as true 
-<hr class="vspace" />
-* one way: run lots of times with something true then do actually run with something false
-* another way: learn how branch prediction caches work, run code that fills in caches in known way
 
+### branch predictors at a high level
+
+* cache-like tables of recent branch outcomes
+* lookup based on...
+  *  address of jump/call/etc. instruction and/or
+  *  other recent jumps/calls/etc.
+* try to guess outcome
+  *  same as last time and/or
+  *  simple patterns
+     *  example: true every $K$th time
+     *  example: goes where last call was
+ 
+### mistraining branch predictors {.smaller}
+
+* key insight: predictor mimics past outcomes, so...
+  * repeatedly run code where "something" is true
+  * predictor will predict it is still true
+<hr class="vspace"/>
+* more sophisticated ideas (requires detailed CPU knowledge)
+  * make hash collision happen in "past jumps" table
+  * make pattern of jumps predictor will recognize

@@ -1,0 +1,140 @@
+### last time {.smaller}
+
+*  monitor examples
+*  reader-writer locks
+   *  _shared_ read-lock
+   *  _exclusive_ write-lock
+*  transactions
+   *  high-level interface; implemented using locks/etc.
+*  networking layers
+   *  mailbox model:
+      *  physical (represent bits)
+      *  link (messages on local network)
+      *  network (messages between networks)
+   *  connection model:
+      *  transport
+   *  application
+*  implementing connections on mailbox model
+
+### quiz
+
+
+## splitting into multiple {visibility="hidden"}
+
+{{< include /network/_fail-split.qmd >}}
+
+## checksums {visibility="hidden"}
+
+{{< include /network/_fail-corrupt.qmd >}}
+
+## aside: going faster {visibility="hidden"}
+
+{{< include /network/_split-faster.qmd >}}
+
+# layers, revisited (1) {visibility="hidden"}
+
+{{< include /network/_layers-overview.qmd >}}
+
+{{< include /network/_example-frame.qmd >}}
+
+# UDP v TCP {visibility="hidden"}
+
+{{< include /network/_udp-v-tcp.qmd >}}
+
+# lab API {visibility="hidden"}
+
+{{< include /network/_labApi.qmd >}}
+
+# addresses versus names {visibility="hidden"}
+
+{{< include /network/_mailbox-names.qmd >}}
+
+{{< include /network/_names-and-addresses.qmd >}}
+
+### MAC addresses
+
+*  on local network MAC addresses (= "hardware addresses") used
+   *  unique identifier, typically assigned when network device made
+*  typically 48-bit hexadecimal number
+*  needs mechanism for correlating to "global" IP addresses
+   *  (one topic in CS 4457)
+
+# IP {visibility="hidden"}
+
+{{< include /network/_network-layer.qmd >}}
+
+## IPv4 addresses {visibility="hidden"}
+
+{{< include /network/_ipv4.qmd >}}
+
+## IPv6 addresses {visibility="hidden"}
+
+{{< include /network/_ipv6.qmd >}}
+
+## routing idea {visibility="hidden"}
+
+{{< include /network/_routing.qmd >}}
+
+# layers, revisited (2) {visibility="hidden"}
+
+{{< include /network/_layers-overview.qmd >}}
+
+## OS tracking connections {visibility="hidden"}
+
+{{< include /network/_conn-tcp.qmd >}}
+
+## port numbers {visibility="hidden"}
+
+{{< include /network/_port-num.qmd >}}
+
+# DNS {visibility="hidden"}
+
+{{< include /network/_names-and-addresses.qmd >}}
+
+{{< include /network/_dns.qmd >}}
+
+## URLs and URIs {visibility="hidden"}
+
+{{< include /network/_urls.qmd >}}
+
+## HTTP {visibility="hidden"}
+
+{{< include /network/_http.qmd >}}
+
+# layers, revisited {visibility="hidden"}
+
+{{< include /network/_layers-overview.qmd >}}
+
+# NAT {visibility="hidden"}
+
+{{< include /network/_nat.qmd >}}
+
+# layers, revisited {visibility="hidden"}
+
+{{< include /network/_layers-overview.qmd >}}
+
+{{< include /secure/_talk-inner.qmd >}}
+
+###
+
+### backup slides
+
+###
+
+{{< include /network/_network-fail-kinds.qmd >}}
+
+## acknowledgments {visibility="hidden"}
+
+{{< include /network/_fail-lost.qmd >}}
+
+## exercise: lost acks{visibility="hidden"}
+
+{{< include /network/_fail-lost-lost-ack-ex.qmd >}}
+
+## solution: lost acks{visibility="hidden"}
+
+{{< include /network/_fail-lost-lost-ack-explain.qmd >}}
+
+## delayed acks{visibility="hidden"}
+
+{{< include /network/_fail-lost-delay-ack.qmd >}}

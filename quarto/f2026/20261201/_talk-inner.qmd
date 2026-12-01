@@ -1,0 +1,16 @@
+### last time {.smaller}
+
+*  out-of-order processor idea
+   *  run instructions as values ready
+*  identifying regiser versions
+   *  new physical register for each version
+   *  "rename" instructions after fetch
+*  after renaming:
+   *  instruction ready = input registers ready
+   *  forward = register number atches
+*  multiple types of functional units
+   *  dispatch: match ready instructions to units
+   *  sometimes units pipelined
+
+
+{{< include /spectre/_talk-inner.qmd >}}

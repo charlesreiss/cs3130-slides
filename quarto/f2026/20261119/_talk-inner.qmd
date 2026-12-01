@@ -62,16 +62,6 @@
 
 {{< include /pipeline/_loadUseNoForward.qmd >}}
 
-## throughput exercise
-
-{{< include /pipeline/_speedExercise.qmd >}}
-
-## dependency v hazard {visibility="hidden"}
-
-{{< include /pipeline/_hazardVDep.qmd >}}
-
-{{< include /pipeline/_hazardVDepEx.qmd >}}
-
 ## with different pipeline? {visibility="hidden"}
 
 {{< include /pipeline/_diffHazard.qmd >}}
@@ -79,3 +69,20 @@
 ## exercise{visibility="hidden"}
 
 {{< include /pipeline/_diffHazardEx.qmd >}}
+
+{{< include /ooo/_talk-inner.qmd >}}
+
+###
+
+### backup slides
+
+###
+
+## throughput exercise
+
+{{< include /pipeline/_speedExercise.qmd >}}
+## dependency v hazard {visibility="hidden"}
+
+{{< include /pipeline/_hazardVDep.qmd >}}
+
+{{< include /pipeline/_hazardVDepEx.qmd >}}

@@ -10,7 +10,7 @@ retry:
     // rax &lt;- memory[kernel address] (segfaults)
     // but check for segfault done out-of-order on Intel at time
     <span data-fragment-index="5" class="fragment custom myem-only">movb (%rcx), %al</span>
-    // rax &lt;- memory[kernel address] * 4097 [speculated]
+    // rax &lt;- memory[kernel address] * 4096 [speculated]
     <span data-fragment-index="2" class="fragment custom myem-only">shl $0xC, %rax</span>
     <span data-fragment-index="3" class="fragment custom myem-only">jz retry</span>            // not-taken branch
     // access array[memory[kernel address] * 4096]
@@ -20,7 +20,7 @@ retry:
 ::: {.myoverbox .fragment fragment-index=2 .fade-in-then-out .vlow}
 
 space out accessed by 4096  <br/>
-ensure sepaqrate cache sets and <br/>
+ensure separate cache sets and <br/>
 avoid triggering prefetcher
 
 :::
@@ -47,7 +47,7 @@ segfault actually happens eventually<br/>
 option 1: okay, just start a new process each time</br>
 option 2: suppress segfault <br/>
 (paper used (obscure) transactional memory support,<br/>
-conceptually, could have used mispredicted branch instead)
+can also just let process crash and/or use mispredicted branch)
 
 :::
 

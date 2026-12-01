@@ -8,6 +8,15 @@
    *  digital signatures
 *  replay attacks --- need to include context
 
+### practice test 4 issues
+
+*  several key issues with earlier versions of questions
+   *  wrong key for second part of network timing question
+   *  for replay-based question on secure channel question
+   *  one of the monitor multiple choice variants
+
+### test 4
+
 # certificate authorities {visibility="hidden"}
 
 {{< include /secure/_cert-authorities.qmd >}}
@@ -66,6 +75,8 @@
 
 {{< include /secure/_summary.qmd >}}
 
+{{< include /pipeline/_talk-inner.qmd >}}
+
 # backup slides {visibility="hidden"}
 
 ### backup slides 
@@ -102,9 +113,4 @@
 
 {{< include /secure/_dos.qmd >}}
 
-## amplification example{visibility="hidden"}
-
-## firewalls {visibility="hidden"}
-
-{{< include /network/_firewalls.qmd >}}
 

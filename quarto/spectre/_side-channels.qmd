@@ -1,5 +1,5 @@
 
-### side channels  {.smaller}
+### side channels
 
 * observing machine operation, indirectly
 * common types of indirect observations 
