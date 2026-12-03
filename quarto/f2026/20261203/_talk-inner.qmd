@@ -1,0 +1,95 @@
+### last time {.smaller}
+
+*  side channels
+   *  unintended output leaks information
+*  inferring cache accesses through timing
+   *  PRIME (fill cache) + PROBE (see what was evicted) pattern
+*  speculative execution and caches
+   *  processor guesses outcome of branch
+   *  on wrong guess, undoes effects on registers/memory values
+   *  but cache eviction can still happen
+*  Meltdown
+   *  some Intel processors used memory access result before checking permissions
+   *  seemed find --- undid "everything" if permissions bad
+   *  problem: "everything" did not include cache evictions
+
+## well, what else gets speculated? {visibility="hidden"}
+
+{{< include /spectre/_spec-past-segfault.qmd >}}
+
+
+## fix {visibility="hidden"}
+
+{{< include /spectre/_meltdown-fix.qmd >}}
+
+## additional exercises
+
+{{< include /spectre/_f2024-review-simple-prime-probe.qmd >}}
+
+###
+
+{{< include /spectre/_ex-which-process-id.qmd >}}
+
+###
+
+{{< include /spectre/_learn-parts.qmd >}}
+
+# spectre {visibility="hidden"}
+
+### Spectre 
+
+
+* Meltdown: address translation without permissions check
+* seems relatively easy to fix in hardware 
+<hr class="vspace" />
+* but idea of leaks from speculative execution has much harder to fix attacks…
+
+
+## concept: forcing branch misprediction {visibility="hidden"}
+
+{{< include /spectre/_read-value-pattern-spec.qmd >}}
+
+{{< include /spectre/_mistrain-bp.qmd >}}
+
+<!-- FIXME: exercise: find the pattern -->
+
+## contrived? vulnerable code {visibility="hidden"}
+
+{{< include /spectre/_contrivedp-vuln.qmd >}}
+
+## array bounds check {visibility="hidden"}
+
+{{< include /spectre/_bounds-check-kernel.qmd >}}
+
+## exercise: finding the pattern
+
+{{< include /spectre/_ex-where-spectre-pattern.qmd >}}
+
+{{< include /spectre/_ex-read-value-process.qmd >}}
+
+## JavaScript exploit {visibility="hidden"}
+
+{{< include /spectre/_js-vuln.qmd >}}
+
+## mispredicted indirect {visibility="hidden"}
+
+{{< include /spectre/_mispred-indirect.qmd >}}
+
+## more variants? {visibility="hidden"}
+
+{{< include /spectre/_more-variants.qmd >}}
+
+## software fix {visibility="hidden"}
+
+{{< include /spectre/_spectre-linux-fix.qmd >}}
+
+###
+
+# backup slides
+
+### 
+
+
+## vulnerability {visibility="hidden"}
+
+{{< include /spectre/_meltdown-code.qmd >}}
