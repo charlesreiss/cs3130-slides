@@ -50,10 +50,14 @@ for (int i = 0; i < CACHE_SIZE; i += BLOCK_SIZE) {
 ### solution {.smaller}
 
 * array[X]:
-   *  cache offset $X \pmod{16}$
+   *  since array[0] is cache offset 0, cache set 0...
+   *  cache offset $X \pmod{16}$ (lower 4 bits)
    *  cache set $(X / 16) \pmod{2^{12}}$ (number of sets = $2^{12}$)
+      *  (formula for computing bits 4-16)
+* `array[768]` = `array[48*16]` = cache set 48
 * processes[Y].is_active:
-   *  cache offset 0
-   *  cache set $Y \times (128/16) \pmod{2^{12}}$
-   *  (128 bytes per struct Process, so each struct Process spans 8 cache sets)
-* $Y \times (128 / 16) = (768/16) \pmod{2^{12}}$ implies $Y = 6 + K\times2^9$ for some $K$
+   *  processes[0] is cache offset 0, cache set 0
+   *  processes[1] is 128 bytes in = exactly $128/16=8$ cache sets
+   *  processes[1] is cache offset 0, cache set 8
+   *  cache set $Y \times 8 \pmod{2^{12}}$
+* $Y \times 8 = 48 \pmod{2^{12}}$ implies $Y = 6 + K\times2^9$ for some $K$

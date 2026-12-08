@@ -1,0 +1,17 @@
+### last time {.smaller}
+
+*  doing algebra for CacheIdx(`A[X]`) == CacheIndex(`A[Y]`)
+*  Spectre (variant 1)
+   *  `if (x < array1_size) array2[array1[x] * K]`
+   *  branch prediction can skip bounds check
+   *  array2[...] access reveals (something of) array1[]
+*  Spectre variant 1 appearing "by accident"
+*  creating Spectre variant 1 in compiled scripting languages
+   *  branch prediction (sort of) "skips" compiler-inserted bounds checks
+*  Spectre variant 2 --- fooling `jmp *%rax` predictor
+   *  figure out how processor works, cause hash collision or similar
+   *  can write "own code"
+
+###
+
+###

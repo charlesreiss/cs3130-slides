@@ -1,5 +1,5 @@
 
-### not just BLOCK_SIZE  {.smaller}
+### exercise {.smaller}
 
 
 ```c

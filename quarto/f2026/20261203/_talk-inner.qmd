@@ -36,8 +36,7 @@
 
 # spectre {visibility="hidden"}
 
-### Spectre 
-
+### Spectre
 
 * Meltdown: address translation without permissions check
 * seems relatively easy to fix in hardware 

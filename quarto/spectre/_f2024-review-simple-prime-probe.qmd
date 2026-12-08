@@ -3,9 +3,9 @@
 
 
 ```c
-char *array;
+char *array; char *other_array;
 // PRIME
-posix_memalign(&array, CACHE_SIZE, CACHE_SIZE);
+array = AllocatedPhysicalAligned(CACHE_SIZE);
 AccessAllOf(array);
 // (some code we don't control)
 other_array[mystery * BLOCK_SIZE] += 1;
@@ -29,14 +29,15 @@ for (int i = 0; i < CACHE_SIZE; i += BLOCK_SIZE) {
 
 
 * NUM_SETS = 64KB/64B = 1K (1024) sets
-* array[0x800] has cache index [ <code>0x800</code>/BLOCK_SIZE mod NUM_SETS]{.my-small} 
-
+* `array[0x0]` has cache index 0 
+   *  `array[BLOCK_SIZE]` has cache index 1, `array[2*BLOCK_SIZE]` index 2, ...
+* array[X] has cache index $X \div \text{BLOCK_SIZE} \pmod{\text{NUM_SETS}}$
+* array[0x800] has cache index <code>0x800</code> $\div$ BLOCK_SIZE $\pmod{\text{NUM_SETS}}$
    * = cache index 32
 
 * know <code>[]{.my-small} other_array[mystery * BLOCK_SIZE]</code> had same index 
 <hr class="vspace" />
 * <code>other_array[0]</code> at cache index 0 
-
    * (0x4000000 / BLOCK_SIZE) mod NUM_SETS = 0
 
 
@@ -48,14 +49,68 @@ for (int i = 0; i < CACHE_SIZE; i += BLOCK_SIZE) {
 
    * <code>other_array[0]</code> at index 0;
    * <code>other_array[mystery*BLOCK_SIZE]</code> has index 32 (same as <code>array[0x800]</code>)
-
-* <code>other_array[X]</code> at cache index (0 + X/BLOCK_SIZE  mod NUM_SETS) 
-
-   * advanced by X/BLOCK_SIZE blocks
-   * wrapping around after NUM_SETS blocks
+* <code>other_array[X]</code> at cache index $0 + X\div\text{BLOCK_SIZE} \pmod{\text{NUM_SETS}}$
  
 <hr class="vspace" />
-* X = mystery * BLOCK_SIZE
-* 32 = 0 + mystery mod NUM_SETS
+* $X\div\text{BLOCK_SIZE} \equiv 32 \pmod{\text{NUM_SETS}}$
+  *  $X\div\text{BLOCK\_SIZE} = 32 + K\cdot\text{NUM_SETS}$
+* $(\text{mystery}\times \text{BLOCK\_SIZE})\div\text{BLOCK\_SIZE}) = 32 + K\cdot\text{NUM_SETS}$
 * mystery = 32 or 32 $\pm$ 1024 or 32 $\pm$ 1024 $\times$ 2 or etc.
 
+
+### variation 1 {.smaller}
+
+* what if instead of `char *other_array` at 0x800000 was at 0x800100?
+* before change:
+  * knew `other_array[mystery*BLOCK_SIZE]` in set 32, so solved
+  * $(\text{mystery}\cdot\text{BLOCK_SIZE})\div\text{BLOCK_SIZE} \equiv 32 \pmod{\text{NUM_SETS}}$:
+
+### variation 1 solution {.smaller}
+
+* what if instead of `char *other_array` at 0x800000 was at 0x800100?
+* before `other_array[X]`:
+  * set#: $\text{X}\div \text{BLOCK_SIZE} \pmod{\text{NUM_SETS}}$
+* after `other_array[X]`:
+  * set#: $(X + 0x100)\div\text{BLOCK_SIZE} \pmod{\text{NUM_SETS}}$
+* (solving with `other_array[mystery*BLOCK_SIZE]`)
+* $(\text{mystery}\cdot\text{BLOCK_SIZE} + 0x100)\div\text{BLOCK_SIZE} =$<br/>
+  $32 + K\cdot\text{NUM_SETS}$
+* $\text{mystery} = 28 + K\cdot\text{NUM_SETS}$
+   * $28=32-4$; $4 = 0x100 \div \text{BLOCK_SIZE}$
+
+### variation 2 {.smaller}
+
+* (keeping `other_array` at 0x800000)
+* what if instead of `char *array` had `int *array`, and </br>instead of `char *other_array` had `long *other_array`
+* recall: `array[0x800]` evicted by access to `other_array[mystery * BLOCK_SIZE]`
+* recall: both arrays setup so `array[0]` at cache set 0
+
+### variation 2 solution {.smaller}
+
+* what if instead of `char *array` had `int *array`, instead of `char *other_array` had `long *other_array`
+* `array[0x800]` is 0x800 * 4 = $2^{13}$ bytes into the array
+   *  set#: $2^{13}\div\text{block size}$  = 128 (not 32 like before)
+*  `other_array[mystery * BLOCK_SIZE]` is $\text{mystery} \cdot 8 \cdot \text{BLOCK_SIZE}$ bytes into other_array
+   *  set#: $\text{mystery}\cdot8\cdot \text{BLOCK_SIZE}\div \text{BLOCK_SIZE} = \text{mystery}\cdot 8$
+*  solve $\text{mystery} \cdot 8 = 128 \rightarrow \text{mystery} = 16$
+
+
+### variation 3
+
+* (keeping `array`, `other_array` as char arrays)
+* what if instead of `other_array[mystery * BLOCK_SIZE]` have `other_array[mystery * 7]`?
+
+### variation 3 solution {.smaller}
+
+* what if instead of `other_array[mystery * BLOCK_SIZE]` have `other_array[mystery * 7]`?
+
+* $(\text{mystery}\times 7)\div\text{BLOCK_SIZE} = 32 + K\cdot\text{NUM_SETS}$
+* $\text{mystery}\times 7 \approx 32*\text{BLOCK_SIZE} + K\cdot\text{NUM_SETS}\cdot\text{BLOCK_SIZE}$
+  * $\approx$ because we are disregarding rounding in division
+* $\text{mystery} \approx \frac{32\cdot64 + K\cdot 1024 \cdot 64}{7}$
+  *  $\text{mystery} \approx 2048/7~~(292.6), (2048+65536)/7~~(9654.8), \ldots$
+* if we check `other_array[293*7]`
+  *  2051 bytes into array, advanced by 32 blocks + 3 extra bytes
+  *  3 extra bytes will still be in same cache block
+     *  (since we started at the beginning of the cache block)
+   
