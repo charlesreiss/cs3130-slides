@@ -28,13 +28,6 @@
 * making processors fast
     *  caching, (hidden) parallelism, avoiding idle time
 
-
-# briefly, building {visibility="hidden"}
-
-{{< include /intro/_make.qmd >}}
-
-# briefly, virtual memory {visibility="hidden"}
-
 ### themes {.smaller}
 
 * automating buidling software
@@ -49,12 +42,7 @@
 * making processors fast
     *  caching, (hidden) parallelism, avoiding idle time
 
-
 {{< include /vm-intro/_translationOverview.qmd >}}
-
-{{< include /vm-intro/_addrSpaceOnly.qmd >}}
-
-## interrupts {visibility="hidden"}
 
 ### themes {.smaller}
 
@@ -72,15 +60,9 @@
 
 {{< include /kernel/_keyInTimeline.qmd >}}
 
-{{< include /kernel/_timeMulti.qmd >}}
-
-{{< include /intro/_multi-core-time.qmd >}}
-
 ## kernel mode / permissions {visibility="hidden"}
 
 {{< include /intro/_permissions-limit.qmd >}}
-
-# networking {visibility="hidden"}
 
 ### themes {.smaller}
 
@@ -91,29 +73,10 @@
 * parallelism and concurrency
     *  doing two+ things at once
 * _communicating between machines_
-    *  layered design of networks
-    *  implementing secure communication
+    *  _layered design of networks_
+    *  _implementing secure communication_
 * making processors fast
     *  caching, (hidden) parallelism, avoiding idle time
-
-
-## layered design {visibility="hidden"}
-
-{{< include /network/_layers-list.qmd >}}
-
-## addresses and names {visibility="hidden"}
-
-{{< include /network/_names-and-addresses.qmd >}}
-
-## secure communication {visibility="hidden"}
-
-### secure communication? 
-
-* how do you know who your socket is to?
-* who can read what's on the socket?
-* what can you do to restrict this?
-
-# caching {visibility="hidden"}
 
 ### themes {.smaller}
 
@@ -128,10 +91,6 @@
     *  implementing secure communication
 * _making processors fast_
     *  caching, (hidden) parallelism, avoiding idle time
-
-{{< include /caching-intro/_memHierarchyPic.qmd >}}
-
-# instruction-level parallelism {visibility="hidden"}
 
 {{< include /intro/_perf-examples.qmd >}}
 
