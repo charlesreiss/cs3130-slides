@@ -1,8 +1,7 @@
 ### labs  {.smaller}
 
-
 * attend lab in person and get checked off by TA, <it>or</it>
-* (most labs) submit something to submission site and we'll grade it 
+* (some labs) submit something to submission site and we'll grade it 
    * submit to submission site? don't care if you attend the lab
    * more strict about submissions without checkoffs
    * in-person lab checkoff of incomplete lab at least 50% credit

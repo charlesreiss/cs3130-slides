@@ -1,9 +1,10 @@
 ### Computer-Based Testing Facility
 
-*  using computer-based testing facility (CBTF) this semester
-*  tests with randomized questions
-   *  starting in week 4, every 3 weeks afterwards
-*  unsure about final exam logistics
-   *  goal: opportunity to retake some prior
-   *  might be on paper; might not allow retakes of all
+*  using computer-based testing facility (CBTF)
+*  5 tests with randomized question
+   *  practice tests with matching question bank
+*  Thu/Fri/Mon testing windows
+   *  except Mon/Tue/Wed after Spring Break
+*  retakes Tuesday of following week
+   *  we'll take highest grade of the two
 

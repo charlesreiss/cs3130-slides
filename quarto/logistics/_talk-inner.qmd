@@ -1,9 +1,4 @@
 
-### waitlist
-
-*  you are more likely to get off the waitlist if you sign up for the 5pm lab
-
-
 # labs {visibility="hidden"}
 
 {{< include /logistics/_labs.qmd >}}
